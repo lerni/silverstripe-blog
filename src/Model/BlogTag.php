@@ -22,15 +22,6 @@ class BlogTag extends DataObject implements CategorisationObject
     private static bool $allow_urlsegment_multibyte = true;
 
     /**
-     * Use an exception code so that attempted writes can continue on
-     * duplicate errors.
-     *
-     * @const string
-     * This must be a string because ValidationException has decided we can't use int
-     */
-    const DUPLICATE_EXCEPTION = 'DUPLICATE';
-
-    /**
      * {@inheritDoc}
      * @var string
      */
