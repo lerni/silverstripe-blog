@@ -197,4 +197,23 @@ class BlogCategoryTest extends FunctionalTest
         $expectedHomeLink = '/home/category/home-category';
         $this->assertEquals($expectedHomeLink, $homeCat->getLink());
     }
+
+    public function testEmptyTitle()
+    {
+        $blog = $this->objFromFixture(Blog::class, 'FirstBlog');
+
+        $category = new BlogCategory();
+        $category->Title = '';
+        $category->BlogID = $blog->ID;
+        $category->URLSegment = 'test';
+
+        try {
+            $category->write();
+            $this->fail('BlogCategory with empty title is written');
+        } catch (ValidationException $e) {
+            $messages = $e->getResult()->getMessages();
+            $this->assertCount(1, $messages);
+            $this->assertEquals(BlogCategory::EMPTY_TITLE_EXCEPTION, $messages[0]['messageType']);
+        }
+    }
 }

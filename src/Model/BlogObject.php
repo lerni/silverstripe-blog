@@ -69,7 +69,11 @@ trait BlogObject
         }
 
         if ($this->getDuplicatesByField('Title')->count() > 0) {
-            $validation->addError($this->getDuplicateError(), self::DUPLICATE_EXCEPTION);
+            $validation->addError($this->getDuplicateError(), 'DUPLICATE_EXCEPTION');
+        }
+
+        if (empty($this->Title)) {
+            $validation->addError($this->getEmptyTitleError(), 'EMPTY_TITLE_EXCEPTION');
         }
 
         return $validation;
@@ -238,4 +242,14 @@ trait BlogObject
      * @return string
      */
     abstract protected function getDuplicateError();
+
+    /**
+     * Returns an error message for this object when it tries to write with an empty title.
+     *
+     * @return string
+     */
+    protected function getEmptyTitleError()
+    {
+        return _t(__TRAIT__ . '.EmptyTitle', 'Title must not be empty');
+    }
 }
